@@ -147,3 +147,35 @@
     font-size: 14px;
     color: gray;
 }
+
+.card-buttons {
+    display: flex;
+    gap: 8px;
+}   
+
+.heart-btn {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: #eee;
+}
+
+.heart-btn:hover {
+    color: orange;
+}
+
+.details-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    background-color: orange;
+    color: white;
+}
+
+.details-btn:hover {
+    background-color: darkorange;
+}

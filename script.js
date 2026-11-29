@@ -1,0 +1,1 @@
+const hearts = document.querySelectorAll(".heart-btn");
