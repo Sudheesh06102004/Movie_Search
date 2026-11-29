@@ -154,12 +154,14 @@
 }   
 
 .heart-btn {
-    padding: 8px 10px;
+    padding: 5px 5px;
+    width: 30px;
+    height: 45px;
     border: none;
     border-radius: 3px;
     cursor: pointer;
-    font-size: 16px;
-    background-color: #eee;
+    font-size: 25px;
+    background-color: #f9f7f700;
 }
 
 .heart-btn:hover {
