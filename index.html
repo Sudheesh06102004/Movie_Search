@@ -18,9 +18,9 @@
 
 
             <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Wishlist</a></li>
-                <li><a href="#">About Us</a></li>
+                <li><a onclick="showpage('home-page')">Home</a></li>
+                <li><a onclick="showpage('wishlist-page')">Wishlist</a></li>
+                <li><a onclick="showpage('about-page')">About Us</a></li>
             </ul>
         </navbar>
     </header>
@@ -31,7 +31,7 @@
             <section id="sidebar">
                 <h3 class="sidebar-title">Menu</h3>
                 <ul class="sidebar-links">
-                    <li><a href="#">Home</a></li>
+                    <li><a href="#" onclick="showpage('home-page')">Home</a></li>
                     <li><a href="#">Discover Movies</a></li>
                     <li><a href="#">Trending</a></li>
                     <li><a href="#">Top Rated</a></li>
@@ -40,7 +40,7 @@
 
                 <h3 class="sidebar-title">My Library</h3>
                 <ul class="sidebar-links">
-                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#" onclick="showpage('wishlist-page')">Wishlist</a></li>
                     <li><a href="#">Watched Movies</a></li>
                     <li><a href="#">Recently Viewed</a></li>
                 </ul>
@@ -61,7 +61,7 @@
 
             </section>
 
-            <section id="main-container">
+            <section id="home-page">
 
                 <!-- Featured Movies -->
                 <div class="featured">
@@ -127,6 +127,31 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <section id="wishlist-page">
+                <h2 class="section-title">My Wishlist</h2>
+                <div id="wishlist-container" class="movie-row">
+                    <!-- Wishlist movies will be displayed here -->
+                </div>
+            </section>
+
+            <section id="about-page">
+                <h2>About Us</h2>
+                <p>
+                    Welcome to Movie App! This website helps users explore movies,
+                    discover popular films and save their favourite movies
+                    to a personal wishlist.
+                </p>
+
+                <h3>Our Purpose</h3>
+                <p>
+                    This project was created to learn JavaScript,
+                    DOM manipulation, event handling and localStorage.
+                </p>
+
+                <h3>Technologies Used</h3>
+                <p>HTML, CSS and JavaScript</p>
             </section>
         </div>
     </main>

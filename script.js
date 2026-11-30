@@ -13,3 +13,12 @@ hearts.forEach(function(heart){
         }
     })
 })
+
+
+function showpage(showid){
+    document.getElementById("home-page").style.display="none";
+    document.getElementById("wishlist-page").style.display="none";
+    document.getElementById("about-page").style.display="none";
+
+    document.getElementById(showid).style.display="block";
+}
