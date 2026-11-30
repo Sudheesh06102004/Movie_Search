@@ -33,5 +33,20 @@ async function getMovies(){
     })
     const data=await response.json();
     console.log(data);
+
+    const movieList = document.getElementById("popular-list");
+    data.results.forEach(function(movie) {
+        movieList.innerHTML += `
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="Movie Poster">
+            <h3 class="movie-title">${movie.title}</h3>
+            <p class="movie-info">${movie.release_date ? movie.release_date.substring(0, 4) : "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
+            <div class="card-buttons">
+                <button class="heart-btn">♡</button>
+                <button class="details-btn">View Details</button>
+            </div>
+        </div>
+        `;
+    });
 }
 getMovies();
