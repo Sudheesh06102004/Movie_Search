@@ -187,13 +187,15 @@
 
 #home-page,
 #wishlist-page,
-#about-page {
+#about-page,
+#details-page {
     flex: 1;
     min-width: 0;
     padding: 20px;
 }
 
 #wishlist-page, 
-#about-page{
+#about-page,
+#details-page {
     display: none;
 }
