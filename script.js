@@ -1,5 +1,4 @@
 const hearts = document.querySelectorAll(".heart-btn");
-
 hearts.forEach(function(heart){
     heart.addEventListener("click",function(){
         heart.style.fontSize="25px";
