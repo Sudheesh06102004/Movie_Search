@@ -23,12 +23,12 @@ function showpage(showid){
     document.getElementById(showid).style.display="block";
 }
 
-const ACCESS_TOAKEN="eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwZTVhODdjM2E5YmEzMmY4MTgzOGNlZTA1NWRhNzQyNiIsIm5iZiI6MTc5NjAwMzU5Ni4xMzEsInN1YiI6IjZiMGNkNzBjZmY3M2EwNjU0MGUyZWZmNCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.NLkIWbNb2q7s-j9As_N1zkW8yN7WV44cr09C70Zx0PA";
-const API_URL="https://api.themoviedb.org/3/configuration";
+
+const API_URL="https://api.themoviedb.org/3/movie/popular";
 async function getMovies(){
     const response=await fetch(API_URL,{
         headers:{
-            Authorization:`Bearer ${ACCESS_TOAKEN}`,
+            Authorization:`Bearer ${ACCESS_TOKEN}`,
             accept:"application/json"
         }
     })
