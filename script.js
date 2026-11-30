@@ -83,6 +83,20 @@ async function getFeaturedMovies(){
 getFeaturedMovies();
 
 
+
+//Trending API Url
+const API_URL="https://api.themoviedb.org/3/trending/all/week";
+async function getTrendingMovies(){
+    const response=await fetch(API_URL,{
+        headers:{
+            Authorization:`Bearer ${ACCESS_TOKEN}`,
+            accept:"application/json"
+        }
+    })
+    const data=await response.json();
+    console.log(data);
+}
+getTrendingMovies();
 //Featured and Trending API Url
 // const API_URL="https://api.themoviedb.org/3/trending/all/week";
 // async function getMovies(){
