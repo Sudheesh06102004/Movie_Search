@@ -23,6 +23,38 @@ function showpage(showid){
 }
 
 
+
+
+//Featured movies API Url
+const API_URL2="https://api.themoviedb.org/3/trending/all/week";
+async function getFeaturedMovies(){
+    const response=await fetch(API_URL2,{
+        headers:{
+            Authorization:`Bearer ${ACCESS_TOKEN}`,
+            accept:"application/json"
+        }
+    })
+    const data=await response.json();
+    console.log(data);
+
+    const withImage = data.results.filter(function(m){
+        return m.backdrop_path;
+    });
+    const movie = withImage[Math.floor(Math.random() * withImage.length)];
+
+    const featured = document.getElementById("featured");
+    document.getElementById("featured-title").textContent = movie.title;
+    document.getElementById("featured-overview").textContent = movie.overview.substring(0, 150) + "...";
+
+    featured.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(https://image.tmdb.org/t/p/w1280${movie.backdrop_path})`;
+    featured.style.backgroundSize = "cover";
+    featured.style.backgroundPosition = "center";
+}
+getFeaturedMovies();
+
+
+
+
 //Popular Movies API Url
 const API_URL1="https://api.themoviedb.org/3/movie/popular";
 async function getpopularMovies(){
@@ -55,32 +87,7 @@ getpopularMovies();
 
 
 
-//Featured movies API Url
-const API_URL2="https://api.themoviedb.org/3/trending/all/week";
-async function getFeaturedMovies(){
-    const response=await fetch(API_URL2,{
-        headers:{
-            Authorization:`Bearer ${ACCESS_TOKEN}`,
-            accept:"application/json"
-        }
-    })
-    const data=await response.json();
-    console.log(data);
 
-    const withImage = data.results.filter(function(m){
-        return m.backdrop_path;
-    });
-    const movie = withImage[Math.floor(Math.random() * withImage.length)];
-
-    const featured = document.getElementById("featured");
-    document.getElementById("featured-title").textContent = movie.title;
-    document.getElementById("featured-overview").textContent = movie.overview.substring(0, 150) + "...";
-
-    featured.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(https://image.tmdb.org/t/p/w1280${movie.backdrop_path})`;
-    featured.style.backgroundSize = "cover";
-    featured.style.backgroundPosition = "center";
-}
-getFeaturedMovies();
 
 
 
