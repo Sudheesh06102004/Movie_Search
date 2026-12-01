@@ -18,6 +18,7 @@ function showpage(showid){
     document.getElementById("home-page").style.display="none";
     document.getElementById("wishlist-page").style.display="none";
     document.getElementById("about-page").style.display="none";
+    document.getElementById("details-page").style.display="none";
 
     document.getElementById(showid).style.display="block";
 }
@@ -49,6 +50,9 @@ async function getFeaturedMovies(){
     featured.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(https://image.tmdb.org/t/p/w1280${movie.backdrop_path})`;
     featured.style.backgroundSize = "cover";
     featured.style.backgroundPosition = "center";
+    document.getElementById("featured-details-btn").onclick = function(){
+        showDetails(movie.id);
+    };
 }
 getFeaturedMovies();
 
@@ -76,7 +80,7 @@ async function getpopularMovies(){
             <p class="movie-info">${movie.release_date ? movie.release_date.substring(0, 4) : "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
             <div class="card-buttons">
                 <button class="heart-btn">♡</button>
-                <button class="details-btn">View Details</button>
+                <button class="details-btn" data-id="${movie.id}">View Details</button>
             </div>
         </div>
         `;
@@ -109,7 +113,7 @@ async function getTrendingMovies(){
                 <p class="movie-info">${movie.release_date? movie.release_date.substring(0,4): "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
                 <div class="card-buttons">
                     <button class="heart-btn">♡</button>
-                    <button class="details-btn">View Details</button>
+                    <button class="details-btn" data-id="${movie.id}">View Details</button>
                 </div>
             </div>
         `
@@ -142,13 +146,53 @@ async function getTopRatedMovies(){
                 <p class="movie-info">${movie.release_date? movie.release_date.substring(0,4): "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
                 <div class="card-buttons">
                     <button class="heart-btn">♡</button>
-                    <button class="details-btn">View Details</button>
+                    <button class="details-btn" data-id="${movie.id}">View Details</button>
                 </div>
             </div>    
             `
         });
 }
 getTopRatedMovies();
+
+
+//Feaured Movies View Details 
+async function showDetails(movieId){
+    const response = await fetch(`https://api.themoviedb.org/3/movie/${movieId}`,{
+        headers:{
+            Authorization:`Bearer ${ACCESS_TOKEN}`,
+            accept:"application/json"
+        }
+    });
+    const movie = await response.json();
+
+    const genres = movie.genres.map(function(g){ return g.name; }).join(", ");
+
+    document.getElementById("details-container").innerHTML = `
+        <div class="details-box">
+            <img src="${movie.poster_path ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path : 'https://placehold.co/300x450'}" alt="${movie.title}">
+            <div class="details-info">
+                <h1>${movie.title}</h1>
+                <p>${movie.release_date ? movie.release_date.substring(0,4) : "N/A"} | ⭐ ${movie.vote_average.toFixed(1)} | ${movie.runtime} min</p>
+                <p><strong>Genres:</strong> ${genres}</p>
+                <p>${movie.overview}</p>
+            </div>
+        </div>
+    `;
+    showpage("details-page");
+
+}
+
+// click on any card's View Details
+document.addEventListener("click", function(e){
+    const btn = e.target.closest(".details-btn[data-id]");
+    if(!btn) return;
+    showDetails(btn.dataset.id);
+});
+
+// back button
+document.getElementById("back-btn").addEventListener("click", function(){
+    showpage("home-page");
+});
 
 
 //Featured and Trending API Url
@@ -179,3 +223,8 @@ getTopRatedMovies();
 //     console.log(data);
 // }
 // getMovies();
+
+
+// document.addEventListener("click",function(e){
+//     conssole.log(e.target);
+// })
