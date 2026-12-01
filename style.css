@@ -17,7 +17,11 @@ html{
 #toprated,
 #tamil,
 #malayalam,
-#hindi{
+#hindi,
+#action,
+#comedy,
+#drama,
+#horror {
     scroll-margin-top: 80px;
 }
 header{
@@ -50,12 +54,12 @@ header{
 }
 
 .search-box button {
-        padding: 10px 10px;
+        padding: 10px 20px;
         cursor: pointer;
         border: none;
         border-radius: 3px;
         font-size: 16px;
-        background-color: white;
+        background-color: orange;
 }
 
 .search-box button:hover {

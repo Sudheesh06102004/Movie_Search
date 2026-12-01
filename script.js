@@ -241,9 +241,9 @@ async function getTopRatedMovies(){
 }
 getTopRatedMovies();
 
-async function getMoviesByLanguage(langCode, containerId){
+async function getMoviesByFilter(filter, containerId){
     const response = await fetch(
-        `https://api.themoviedb.org/3/discover/movie?with_original_language=${langCode}&sort_by=popularity.desc`,
+        `https://api.themoviedb.org/3/discover/movie?${filter}&sort_by=popularity.desc`,
         {
             headers:{
                 Authorization:`Bearer ${ACCESS_TOKEN}`,
@@ -274,9 +274,17 @@ async function getMoviesByLanguage(langCode, containerId){
             `;
         });
 }
-getMoviesByLanguage("ta", "tamil-list");
-getMoviesByLanguage("ml", "malayalam-list");
-getMoviesByLanguage("hi", "hindi-list");
+
+// languages
+getMoviesByFilter("with_original_language=ta", "tamil-list");
+getMoviesByFilter("with_original_language=ml", "malayalam-list");
+getMoviesByFilter("with_original_language=hi", "hindi-list");
+
+// genres
+getMoviesByFilter("with_genres=28", "action-list");
+getMoviesByFilter("with_genres=35", "comedy-list");
+getMoviesByFilter("with_genres=18", "drama-list");
+getMoviesByFilter("with_genres=27", "horror-list");
 
 //Feaured Movies View Details 
 async function showDetails(movieId){
