@@ -24,7 +24,7 @@
             </ul>
         </navbar>
     </header>
-    
+
 
     <main>
         <div class="layout">
@@ -32,17 +32,18 @@
                 <h3 class="sidebar-title">Menu</h3>
                 <ul class="sidebar-links">
                     <li><a href="#" onclick="showpage('home-page')">Home</a></li>
-                    <li><a href="#">Discover Movies</a></li>
-                    <li><a href="#">Trending</a></li>
-                    <li><a href="#">Top Rated</a></li>
+                    <!-- <li><a href="#">Discover Movies</a></li> -->
+                    <li><a href="#trending">Trending</a></li>
+                    <li><a href="#popular">Popular</a></li>
+                    <li><a href="#toprated">Top Rated</a></li>
                     <li><a href="#">Upcoming</a></li>
                 </ul>
 
                 <h3 class="sidebar-title">My Library</h3>
                 <ul class="sidebar-links">
                     <li><a href="#" onclick="showpage('wishlist-page')">Wishlist</a></li>
-                    <li><a href="#">Watched Movies</a></li>
-                    <li><a href="#">Recently Viewed</a></li>
+                    <!-- <li><a href="#">Watched Movies</a></li> -->
+                    <!-- <li><a href="#">Recently Viewed</a></li> -->
                 </ul>
 
                 <h3 class="sidebar-title">Genres</h3>
@@ -51,7 +52,7 @@
                     <li><a href="#">Comedy</a></li>
                     <li><a href="#">Drama</a></li>
                     <li><a href="#">Horror</a></li>
-                    <li><a href="#">Sci-Fi</a></li>
+                    <!-- <li><a href="#">Sci-Fi</a></li> -->
                 </ul>
 
                 <h3 class="sidebar-title">Other</h3>
@@ -73,42 +74,48 @@
 
 
                 <!-- Trending Movies -->
-                 <h2 class="section-title">Trending Movies</h2>
-                <div class="movie-row" id="trending-list">
+                <section id="trending">
+                    <h2 class="section-title">Trending Movies</h2>
+                    <div class="movie-row" id="trending-list">
 
-                    <!-- <div class="movie-card">
-                        <img src="https://placehold.co/200x300" alt="Movie Poster">
-                        <h3 class="movie-title">Movie One</h3>
-                        <p class="movie-info">2024 | ⭐ 8.2</p>
-                        <div class="card-buttons">
-                            <button class="heart-btn">♡</button>
-                            <button class="details-btn">View Details</button>
-                        </div>
-                    </div> -->
+                        <!-- <div class="movie-card">
+                            <img src="https://placehold.co/200x300" alt="Movie Poster">
+                            <h3 class="movie-title">Movie One</h3>
+                            <p class="movie-info">2024 | ⭐ 8.2</p>
+                            <div class="card-buttons">
+                                <button class="heart-btn">♡</button>
+                                <button class="details-btn">View Details</button>
+                            </div>
+                        </div> -->
 
-                </div>
+                    </div>
+                </section>
 
 
                 <!-- Popular Movies -->
-                <h2 class="section-title">Popular Movies</h2>
-                <div class="movie-row" id="popular-list">
-                    
-                </div>
+                <section id="popular">
+                    <h2 class="section-title">Popular Movies</h2>
+                    <div class="movie-row" id="popular-list">
+                        
+                    </div>
+                </section>
 
 
                 <!-- Top Rated Movies -->
-                <h2 class="section-title">Top Rated Movies</h2>
-                <div class="movie-row" id="toprated-list">
-                    <!-- <div class="movie-card">
-                        <img src="https://placehold.co/200x300" alt="Movie Poster">
-                        <h3 class="movie-title">Movie One</h3>
-                        <p class="movie-info">2024 | ⭐ 8.2</p>
-                        <div class="card-buttons">
-                            <button class="heart-btn">♡</button>
-                            <button class="details-btn">View Details</button>
-                        </div>
-                    </div> -->
-                </div>
+                <section id="toprated">
+                    <h2 class="section-title">Top Rated Movies</h2>
+                    <div class="movie-row" id="toprated-list">
+                        <!-- <div class="movie-card">
+                            <img src="https://placehold.co/200x300" alt="Movie Poster">
+                            <h3 class="movie-title">Movie One</h3>
+                            <p class="movie-info">2024 | ⭐ 8.2</p>
+                            <div class="card-buttons">
+                                <button class="heart-btn">♡</button>
+                                <button class="details-btn">View Details</button>
+                            </div>
+                        </div> -->
+                    </div>
+                </section>
             </section>
 
             <section id="wishlist-page">

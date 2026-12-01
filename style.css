@@ -8,7 +8,15 @@
     scrollbar-width: thin;
     scrollbar-color: #0b4d70 #f0f0f0;
 } */
+html{
+    scroll-behavior: smooth;
+}
 
+#trending,
+#popular,
+#toprated {
+    scroll-margin-top: 80px;
+}
 header{
     position: sticky;
     top: 0;
