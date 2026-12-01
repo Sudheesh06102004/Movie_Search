@@ -207,14 +207,16 @@ body {
 }   
 
 .heart-btn {
+    color: orange !important;   
     padding: 5px 5px;
     width: 30px;
     height: 45px;
     border: none;
     border-radius: 3px;
     cursor: pointer;
+    color: orange;
     font-size: 25px;
-    background-color: #f9f7f700;
+    background-color: transparent;
 }
 
 .heart-btn:hover {
@@ -328,13 +330,3 @@ body {
 }
 
 
-#error-box{
-    display: none;
-    background: #ffdddd;
-    color: #b00000;
-    border: 1px solid #b00000;
-    padding: 12px;
-    margin: 10px;
-    text-align: center;
-    border-radius: 5px;
-}
