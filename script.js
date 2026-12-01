@@ -13,6 +13,46 @@
 //     })
 // })
 
+
+///////////////////////////////////
+let errorShown = false;
+
+function showLoadError(){
+    if(errorShown) return;
+    errorShown = true;
+    alert("Unable to load movies. Please try again later.");
+}
+
+// token file missing
+if(typeof ACCESS_TOKEN === "undefined"){
+    showLoadError();
+}
+
+// any other error while page load
+window.addEventListener("unhandledrejection", showLoadError);
+window.addEventListener("error", showLoadError);
+async function fetchFromAPI(url){
+    try{
+        const response = await fetch(url, {
+            headers:{
+                Authorization:`Bearer ${ACCESS_TOKEN}`,
+                accept:"application/json"
+            }
+        });
+
+        if(!response.ok){
+            throw new Error("API error " + response.status);
+        }
+
+        return await response.json();
+    }
+    catch(error){
+        console.log(error);
+        showLoadError();
+        return null;
+    }
+}
+///////////////////////////////////
 let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
 const movieCache = {};
 
@@ -368,32 +408,7 @@ document.getElementById("search-input").addEventListener("keydown",function(e){
 
 
 
-let errorShown = false;
 
-async function fetchFromAPI(url){
-    try{
-        const response = await fetch(url, {
-            headers:{
-                Authorization:`Bearer ${ACCESS_TOKEN}`,
-                accept:"application/json"
-            }
-        });
-
-        if(!response.ok){
-            throw new Error("API error " + response.status);
-        }
-
-        return await response.json();
-    }
-    catch(error){
-        console.log(error);
-        if(!errorShown){
-            errorShown = true;
-            alert("Unable to load movies. Please try again later.");
-        }
-        return null;
-    }
-}
 //Featured and Trending API Url
 // const API_URL="https://api.themoviedb.org/3/trending/all/week";
 // async function getMovies(){
