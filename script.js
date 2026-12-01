@@ -368,6 +368,8 @@ document.getElementById("search-input").addEventListener("keydown",function(e){
 
 
 
+let errorShown = false;
+
 async function fetchFromAPI(url){
     try{
         const response = await fetch(url, {
@@ -385,7 +387,10 @@ async function fetchFromAPI(url){
     }
     catch(error){
         console.log(error);
-        document.getElementById("error-box").style.display = "block";
+        if(!errorShown){
+            errorShown = true;
+            alert("Unable to load movies. Please try again later.");
+        }
         return null;
     }
 }
