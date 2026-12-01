@@ -20,7 +20,7 @@ let errorShown = false;
 function showLoadError(){
     if(errorShown) return;
     errorShown = true;
-    alert("Unable to load movies. Please try again later.");
+    alert("Unable to Access API Data");
 }
 
 // token file missing
