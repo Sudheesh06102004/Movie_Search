@@ -330,3 +330,155 @@ body {
 }
 
 
+
+
+
+
+/* Mobile View */
+@media (max-width: 768px) {
+
+    /* Navbar */
+    .navbar {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .search-box {
+        width: 100%;
+        display: flex;
+    }
+
+    .search-box input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 0;
+        flex-wrap: wrap;
+    }
+
+    /* Main Layout */
+    .layout {
+        display: block;
+    }
+
+    /* Sidebar */
+    #sidebar {
+        display: none;
+    }
+
+    /* Home Page */
+    #home-page {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Featured Movie */
+    .featured {
+        min-height: 300px;
+        padding: 20px;
+    }
+
+    .featured h1 {
+        font-size: 25px;
+    }
+
+    .featured p {
+        font-size: 14px;
+    }
+
+    /* Movie Sections */
+    .section-title {
+        font-size: 20px;
+    }
+
+    .movie-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .movie-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .movie-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+    }
+
+    .movie-title {
+        font-size: 14px;
+    }
+
+    .movie-info {
+        font-size: 12px;
+    }
+
+    .card-buttons {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .details-btn {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    /* Details Page */
+    .details-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .details-box img {
+        max-width: 200px;
+        width: 100%;
+    }
+}
+
+
+/* Very Small Mobile Screens */
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .featured {
+        min-height: 250px;
+    }
+
+    .featured h1 {
+        font-size: 21px;
+    }
+
+    .movie-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .details-btn {
+        font-size: 10px;
+    }
+}
+
+
