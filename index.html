@@ -42,6 +42,9 @@
                 <h3 class="sidebar-title">My Library</h3>
                 <ul class="sidebar-links">
                     <li><a href="#" onclick="showpage('wishlist-page')">Wishlist</a></li>
+                    <li><a href="#tamil">Tamil</a></li>
+                    <li><a href="#malayalam">Malayalam</a></li>
+                    <li><a href="#hindi">Hindi</a></li>
                     <!-- <li><a href="#">Watched Movies</a></li> -->
                     <!-- <li><a href="#">Recently Viewed</a></li> -->
                 </ul>
@@ -116,9 +119,32 @@
                         </div> -->
                     </div>
                 </section>
+
+
+                <section id="tamil">
+                    <h2 class="section-title">Tamil Movies</h2>
+                    <div class="movie-row" id="tamil-list">
+                        <!-- Tamil movies will be displayed here -->
+                    </div>
+                </section>
+
+                <section id="malayalam">
+                    <h2 class="section-title">Malayalam Movies</h2>
+                    <div class="movie-row" id="malayalam-list">
+                        <!-- Malayalam movies will be displayed here -->
+                    </div>
+                </section>
+
+                <section id="hindi">
+                    <h2 class="section-title">Hindi Movies</h2>
+                    <div class="movie-row" id="hindi-list">
+                        <!-- Hindi movies will be displayed here -->
+                    </div>
+                </section>
             </section>
 
             <section id="wishlist-page">
+                <button class="back-btn" onclick="showpage('home-page')">← Back</button>
                 <h2 class="section-title">My Wishlist</h2>
                 <div id="wishlist-container" class="movie-row">
                     <!-- Wishlist movies will be displayed here -->
@@ -126,6 +152,7 @@
             </section>
 
             <section id="about-page">
+                <button class="back-btn" onclick="showpage('home-page')">← Back</button>
                 <h2>About Us</h2>
                 <p>
                     Welcome to Movie App! This website helps users explore movies,
@@ -145,8 +172,8 @@
 
             <section id="details-page">
                 <!-- Details will be displayed here -->
+                 <button class="back-btn" onclick="showpage('home-page')">← Back</button>
                  <h1>Details</h1>
-                 <button id="back-btn">← Back</button>
                 <div id="details-container">
                     
                 </div>

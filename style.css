@@ -14,7 +14,10 @@ html{
 
 #trending,
 #popular,
-#toprated {
+#toprated,
+#tamil,
+#malayalam,
+#hindi{
     scroll-margin-top: 80px;
 }
 header{
@@ -249,4 +252,62 @@ header{
 
 .details-info p{
     margin: 10px 0;
+}
+
+.back-btn {
+    background: orange;
+    color: black;
+    border: none;
+    padding: 8px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.back-btn:hover {
+    opacity: 0.8;
+}
+
+#about-page{
+    text-align: center;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+#about-page h2{
+    font-size: 40px;
+    color: #0b4d70;
+    margin-bottom: 20px;
+}
+
+#about-page p{
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#about-page h3{
+    font-size: 24px;
+    color: #0b4d70;
+    margin-bottom: 20px;
+}
+
+#about-page .back-btn{
+    display: block;
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+.movie-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-title {
+    min-height: 2.6em;   
+}
+
+.card-buttons {
+    margin-top: auto;    
 }

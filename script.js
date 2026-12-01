@@ -107,7 +107,7 @@ function showpage(showid){
 
 
 //Featured movies API Url
-const API_URL1="https://api.themoviedb.org/3/trending/all/week";
+const API_URL1="https://api.themoviedb.org/3/trending/movie/week";
 async function getFeaturedMovies(){
     const response=await fetch(API_URL1,{
         headers:{
@@ -174,7 +174,7 @@ getpopularMovies();
 
 
 //Trending API Url
-const API_URL3="https://api.themoviedb.org/3/trending/all/week";
+const API_URL3="https://api.themoviedb.org/3/trending/movie/week";
 async function getTrendingMovies(){
     const response=await fetch(API_URL3,{
         headers:{
@@ -241,6 +241,42 @@ async function getTopRatedMovies(){
 }
 getTopRatedMovies();
 
+async function getMoviesByLanguage(langCode, containerId){
+    const response = await fetch(
+        `https://api.themoviedb.org/3/discover/movie?with_original_language=${langCode}&sort_by=popularity.desc`,
+        {
+            headers:{
+                Authorization:`Bearer ${ACCESS_TOKEN}`,
+                accept:"application/json"
+            }
+        }
+    );
+    const data = await response.json();
+
+    const movieList = document.getElementById(containerId);
+
+    data.results
+        .filter(function(movie){ return movie.poster_path; })
+        .forEach(function(movie){
+            movieCache[movie.id] = movie;
+            const liked = isLiked(movie.id);
+
+            movieList.innerHTML += `
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="Movie Poster">
+                <h3 class="movie-title">${movie.title}</h3>
+                <p class="movie-info">${movie.release_date ? movie.release_date.substring(0,4) : "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
+                <div class="card-buttons">
+                    <button class="heart-btn" data-id="${movie.id}" style="font-size:25px; color:${liked ? 'orange' : 'black'}">${liked ? '♥' : '♡'}</button>
+                    <button class="details-btn" data-id="${movie.id}">View Details</button>
+                </div>
+            </div>
+            `;
+        });
+}
+getMoviesByLanguage("ta", "tamil-list");
+getMoviesByLanguage("ml", "malayalam-list");
+getMoviesByLanguage("hi", "hindi-list");
 
 //Feaured Movies View Details 
 async function showDetails(movieId){
@@ -276,10 +312,7 @@ document.addEventListener("click", function(e){
     showDetails(btn.dataset.id);
 });
 
-// back button
-document.getElementById("back-btn").addEventListener("click", function(){
-    showpage("home-page");
-});
+
 
 
 
