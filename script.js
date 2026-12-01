@@ -366,6 +366,29 @@ document.getElementById("search-input").addEventListener("keydown",function(e){
     }
 })
 
+
+
+async function fetchFromAPI(url){
+    try{
+        const response = await fetch(url, {
+            headers:{
+                Authorization:`Bearer ${ACCESS_TOKEN}`,
+                accept:"application/json"
+            }
+        });
+
+        if(!response.ok){
+            throw new Error("API error " + response.status);
+        }
+
+        return await response.json();
+    }
+    catch(error){
+        console.log(error);
+        document.getElementById("error-box").style.display = "block";
+        return null;
+    }
+}
 //Featured and Trending API Url
 // const API_URL="https://api.themoviedb.org/3/trending/all/week";
 // async function getMovies(){
