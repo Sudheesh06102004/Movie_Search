@@ -4,7 +4,18 @@
         box-sizing: border-box;
 }
 
+/* html {
+    scrollbar-width: thin;
+    scrollbar-color: #0b4d70 #f0f0f0;
+} */
+
+header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 .navbar{
+        
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -63,11 +74,21 @@
 }
 
 #sidebar {
-    width: 220px;
-    min-height: 100vh;
+    width: 220px;   
     padding: 20px;
     background-color: #0b4d70;
     flex-shrink: 0;
+
+    position: sticky;
+    top: 70px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    align-self: flex-start;
+    box-sizing: border-box;
+    scrollbar-width: none; /* For Firefox */
+}
+#sidebar::-webkit-scrollbar {
+    display: none;
 }
 
 .sidebar-title {
@@ -119,6 +140,8 @@
 }
 
 .section-title {
+    font-size: 45px;
+    font-weight: bold;
     margin: 30px 0 15px;
     color: #0b4d70;
 }
