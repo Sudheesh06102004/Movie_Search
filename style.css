@@ -223,3 +223,22 @@ header{
 #details-page {
     display: none;
 }
+
+.details-box{
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.details-box img{
+    width: 300px;
+    border-radius: 10px;
+}
+
+.details-info{
+    flex: 1;
+}
+
+.details-info p{
+    margin: 10px 0;
+}

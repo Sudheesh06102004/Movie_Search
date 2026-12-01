@@ -1,18 +1,31 @@
-const hearts = document.querySelectorAll(".heart-btn");
-hearts.forEach(function(heart){
-    heart.addEventListener("click",function(){
-        heart.style.fontSize="25px";
-        if(heart.textContent==="♡"){
-            heart.textContent="♥";
-            heart.style.color="orange";
-        }
-        else{
-            heart.textContent="♡";
-            heart.style.color="black";
-        }
-    })
-})
+// const hearts = document.querySelectorAll(".heart-btn");
+// hearts.forEach(function(heart){
+//     heart.addEventListener("click",function(){
+//         heart.style.fontSize="25px";
+//         if(heart.textContent==="♡"){
+//             heart.textContent="♥";
+//             heart.style.color="orange";
+//         }
+//         else{
+//             heart.textContent="♡";
+//             heart.style.color="black";
+//         }
+//     })
+// })
 
+document.addEventListener("click", function(e){
+    const heart= e.target.closest(".heart-btn");
+    if(!heart) return;
+    heart.style.fontSize="25px";
+    if(heart.textContent==="♡"){
+        heart.textContent="♥";
+        heart.style.color="orange";
+    }
+    else{
+        heart.textContent="♡";
+        heart.style.color="black";
+    }
+});
 
 function showpage(showid){
     document.getElementById("home-page").style.display="none";
