@@ -35,9 +35,9 @@ header{
         justify-content: space-between;
         align-items: center;
         padding: 15px 30px;
-        background-color: #0b4d70;
-        color: white;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        background-color: black;
+        color: orange;
+        border-bottom: 1px solid rgba(255, 166, 0, 0.413);
 }
 
 .logo:hover {
@@ -48,9 +48,11 @@ header{
         padding: 10px;
         width: 550px;
         border-radius: 3px;
-        border: none;
+        border: 1px solid orange;
         outline: none;
         font-size: 16px;
+        background-color: rgb(43, 43, 43);
+        color: white;
 }
 
 .search-box button {
@@ -70,15 +72,16 @@ header{
         display: flex;
         list-style: none;
         gap: 20px;
+        cursor: pointer;
 }
 
 .nav-links a {
-        color: white;
+        color: orange;
         text-decoration: none;
 }
 
 .nav-links a:hover {
-        color: orange;
+        color: rgba(255, 166, 0, 0.575);
 }
 
 
@@ -88,12 +91,17 @@ header{
     width: 100%;
 }
 
+body {
+    font-family: Arial, sans-serif;
+    background-color: black;
+    color: #333;
+}
 #sidebar {
     width: 220px;   
     padding: 20px;
-    background-color: #0b4d70;
+    background-color: black;
     flex-shrink: 0;
-
+    border-right: 1px solid rgba(255, 166, 0, 0.413);
     position: sticky;
     top: 70px;
     height: calc(100vh - 70px);
@@ -109,7 +117,7 @@ header{
 .sidebar-title {
     margin: 15px 0 8px;
     font-size: 15px;
-    color: white;
+    color: orange;
     text-transform: uppercase;
 }
 
@@ -126,7 +134,7 @@ header{
 }
 
 .sidebar-links a:hover {
-    background-color: #106c9d49;
+    background-color: rgb(43, 43, 43);
     color: orange;
 }
 
@@ -137,10 +145,11 @@ header{
 
 
 .featured {
-    background-color: #0b4d70;
+    background-color: rgb(43, 43, 43);
     color: white;
     padding: 60px 30px;
     height: 400px;
+    border: 1px solid orange;
     border-radius: 5px;
     margin-bottom: 30px;
 }
@@ -158,7 +167,7 @@ header{
     font-size: 45px;
     font-weight: bold;
     margin: 30px 0 15px;
-    color: #0b4d70;
+    color: orange;
 }
 
 .movie-row {
@@ -170,18 +179,20 @@ header{
 .movie-card {
     width: 200px;
     padding: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid rgba(255, 166, 0, 0.334);
     border-radius: 5px;
 }   
 
 .movie-card img {
     width: 100%;
     border-radius: 3px;
+    border: 1px solid rgb(41, 41, 41);
 }
 
 .movie-title {
     margin: 10px 0 5px;
     font-size: 16px;
+    color: white;
 }
 
 .movie-info {
@@ -217,7 +228,7 @@ header{
     border-radius: 3px;
     cursor: pointer;
     background-color: orange;
-    color: white;
+    color: black;
 }
 
 .details-btn:hover {
@@ -280,20 +291,20 @@ header{
 
 #about-page h2{
     font-size: 40px;
-    color: #0b4d70;
+    color: orange;
     margin-bottom: 20px;
 }
 
 #about-page p{
     font-size: 18px;
     line-height: 1.6;
-    color: #333;
+    color: white;
     margin-bottom: 20px;
 }
 
 #about-page h3{
     font-size: 24px;
-    color: #0b4d70;
+    color: orange;
     margin-bottom: 20px;
 }
 
