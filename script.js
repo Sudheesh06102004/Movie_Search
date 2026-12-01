@@ -13,19 +13,86 @@
 //     })
 // })
 
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+const movieCache = {};
+
+//Saves the wishlist to localStorage
+function saveWishlist(){
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+}
+
+//Checks if a movie is already in the wishlist
+function isLiked(id){
+    return wishlist.some(function(m){ return m.id == id; });
+}
+
+
+// document.addEventListener("click", function(e){
+//     const heart= e.target.closest(".heart-btn");
+//     if(!heart) return;
+//     heart.style.fontSize="25px";
+//     if(heart.textContent==="♡"){
+//         heart.textContent="♥";
+//         heart.style.color="orange";
+//     }
+//     else{
+//         heart.textContent="♡";
+//         heart.style.color="black";
+//     }
+// });
+
+
 document.addEventListener("click", function(e){
-    const heart= e.target.closest(".heart-btn");
+    const heart = e.target.closest(".heart-btn");
     if(!heart) return;
-    heart.style.fontSize="25px";
-    if(heart.textContent==="♡"){
-        heart.textContent="♥";
-        heart.style.color="orange";
+
+    const id = heart.dataset.id;
+
+    if(isLiked(id)){
+        wishlist = wishlist.filter(function(m){ return m.id != id; });
+    } else {
+        wishlist.push(movieCache[id]);
     }
-    else{
-        heart.textContent="♡";
-        heart.style.color="black";
-    }
+
+    saveWishlist();
+    showWishlist();
+    updateHearts();
 });
+
+function showWishlist(){
+    const box = document.getElementById("wishlist-container");
+
+    if(wishlist.length === 0){
+        box.innerHTML = "<p>No movies in wishlist yet.</p>";
+        return;
+    }
+
+    box.innerHTML = wishlist.map(function(movie){
+        movieCache[movie.id] = movie;
+        return `
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="Movie Poster">
+                <h3 class="movie-title">${movie.title}</h3>
+                <p class="movie-info">${movie.release_date ? movie.release_date.substring(0,4) : "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
+                <div class="card-buttons">
+                    <button class="heart-btn" data-id="${movie.id}" style="font-size:25px; color:orange">♥</button>
+                    <button class="details-btn" data-id="${movie.id}">View Details</button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function updateHearts(){
+    document.querySelectorAll(".heart-btn").forEach(function(h){
+        const liked = isLiked(h.dataset.id);
+        h.textContent = liked ? "♥" : "♡";
+        h.style.color = liked ? "orange" : "black";
+    });
+}
+
+showWishlist();   // run on page load
+
 
 function showpage(showid){
     document.getElementById("home-page").style.display="none";
@@ -86,13 +153,16 @@ async function getpopularMovies(){
 
     const movieList = document.getElementById("popular-list");
     data.results.forEach(function(movie) {
+        movieCache[movie.id] = movie;        
+        const liked = isLiked(movie.id);
         movieList.innerHTML += `
         <div class="movie-card">
             <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="Movie Poster">
             <h3 class="movie-title">${movie.title}</h3>
             <p class="movie-info">${movie.release_date ? movie.release_date.substring(0, 4) : "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
             <div class="card-buttons">
-                <button class="heart-btn">♡</button>
+                
+                <button class="heart-btn" data-id="${movie.id}" style="font-size:25px; color:${liked ? 'orange' : 'black'}">${liked ? '♥' : '♡'}</button>
                 <button class="details-btn" data-id="${movie.id}">View Details</button>
             </div>
         </div>
@@ -119,13 +189,15 @@ async function getTrendingMovies(){
     data.results.filter(function(movie){
         return movie.poster_path;})
         .forEach(function(movie){
+            movieCache[movie.id] = movie;        
+            const liked = isLiked(movie.id);
         movieList.innerHTML += `
             <div class="movie-card">
                 <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="Movie Poster">
                 <h3 class="movie-title">${movie.title}</h3>
                 <p class="movie-info">${movie.release_date? movie.release_date.substring(0,4): "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
                 <div class="card-buttons">
-                    <button class="heart-btn">♡</button>
+                    <button class="heart-btn" data-id="${movie.id}" style="font-size:25px; color:${liked ? 'orange' : 'black'}">${liked ? '♥' : '♡'}</button>
                     <button class="details-btn" data-id="${movie.id}">View Details</button>
                 </div>
             </div>
@@ -152,13 +224,15 @@ async function getTopRatedMovies(){
     data.results.filter(function(movie){
         return movie.poster_path})
         .forEach(function(movie){
+            movieCache[movie.id] = movie;        
+            const liked = isLiked(movie.id);
             movieList.innerHTML += `
             <div class="movie-card">
                 <img src="https://image.tmdb.org/t/p/w500${movie.poster_path}" alt="Movie Poster">
                 <h3 class="movie-title">${movie.title}</h3>
                 <p class="movie-info">${movie.release_date? movie.release_date.substring(0,4): "N/A"} | ⭐ ${movie.vote_average.toFixed(1)}</p>
                 <div class="card-buttons">
-                    <button class="heart-btn">♡</button>
+                    <button class="heart-btn" data-id="${movie.id}" style="font-size:25px; color:${liked ? 'orange' : 'black'}">${liked ? '♥' : '♡'}</button>
                     <button class="details-btn" data-id="${movie.id}">View Details</button>
                 </div>
             </div>    
