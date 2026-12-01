@@ -208,6 +208,49 @@ document.getElementById("back-btn").addEventListener("click", function(){
 });
 
 
+
+
+// Search movie, show first match in details page
+async function searchMovie(){
+    const input = document.getElementById("search-input");
+    const query = input.value.trim();
+    if(!query) return;
+
+    input.value = ""; // Clear the input field after getting the value
+
+    const response = await fetch(
+        `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(query)}`,
+        {
+            headers:{
+                Authorization:`Bearer ${ACCESS_TOKEN}`,
+                accept:"application/json"
+            }
+        }
+    );
+    const data = await response.json();
+
+    if(!data.results || data.results.length === 0){
+        alert("No results found..!");
+        return;
+    }
+
+
+    //Checking whether the title matches to the query
+    const match=data.results.find(function(m){
+        return m.title.toLowerCase()===query.toLowerCase();
+    }) || data.results[0];
+
+    showDetails(match.id);
+}
+
+document.getElementById("search-btn").addEventListener("click", searchMovie);
+
+document.getElementById("search-input").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){
+        searchMovie();
+    }
+})
+
 //Featured and Trending API Url
 // const API_URL="https://api.themoviedb.org/3/trending/all/week";
 // async function getMovies(){
@@ -241,3 +284,5 @@ document.getElementById("back-btn").addEventListener("click", function(){
 // document.addEventListener("click",function(e){
 //     conssole.log(e.target);
 // })
+
+
