@@ -332,7 +332,10 @@ body {
     margin-top: auto;    
 }
 
-
+#details-page {
+    padding: 20px;
+    margin-top: 70px;
+}
 #details-page h1{
     font-size: 30px;
     color: orange;
@@ -345,6 +348,9 @@ body {
     margin-bottom: 10px;
 }
 
+#details-page img{
+    border: 1px solid orange;
+}
 
 
 /* Mobile View */
