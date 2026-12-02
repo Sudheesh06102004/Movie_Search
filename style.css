@@ -15,6 +15,22 @@ html{
     scroll-behavior: smooth;
 }
 
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 30px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
 #trending,
 #popular,
 #toprated,
