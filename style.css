@@ -2,15 +2,10 @@
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+        font-family: "Times New Roman", Times, serif;
 }
 
-* {
-    font-family: "Times New Roman", Times, serif;
-}
-/* html {
-    scrollbar-width: thin;
-    scrollbar-color: #0b4d70 #f0f0f0;
-} */
+
 html{
     scroll-behavior: smooth;
 }
@@ -111,7 +106,6 @@ header{
 }
 
 body {
-    /*  */
     background-color: black;
     color: #333;
 }
